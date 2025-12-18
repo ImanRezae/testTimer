@@ -6,7 +6,7 @@ const h1 = document.querySelector(".h1");
 const h2 = document.querySelector(".h2");
 const h22 = document.querySelector(".h22");
 const btn2 = document.querySelector(".btn2");
-
+const btn3 = document.querySelector(".btn3");
 
 let timer = [0,0,0];
 let interval;
@@ -77,6 +77,11 @@ function start() {
     }else if ( timer[1] === 10 ) {
         
         reset();
+        h2.innerHTML = "Time is up...";
+        h1.innerHTML = `Answer is ${result}`;
+        setTimeout(() => {
+        h22.innerHTML = "Reloading page to try again";
+    } , 2000);
         
     }
 }
@@ -88,13 +93,16 @@ function checkAnswer() {
         clearInterval(interval);
         h2.innerHTML = "Your answer is correct...";
         h22.innerHTML = "Reloading page to try again";
+        h1.innerHTML = `Answer is ${result}`;
         h2.style.color = "rgb(0, 218, 15)";
+        input.setAttribute("disabled" , "");
     }else if ( input.value !== result ) {
 
         clearInterval(interval);
         h22.innerHTML = "Reloading page to try again";
         h2.innerHTML = "Your answer is not correct...";
         h1.innerHTML = `Answer is ${result}`;
+        input.setAttribute("disabled" , "");
         h2.style.color = "red";
     }
      input.value = "";
@@ -102,20 +110,21 @@ function checkAnswer() {
 function reset() {
 
     clearInterval(interval);
+    h1.innerHTML = "";
+    h22.innerHTML = "Click start to being game";
+    h2.innerHTML = "";
+    Btn.style.backgroundColor = "rgb(0, 218, 15)";
     timer = [0,0,0];
+    showtime.innerHTML = '00:00:00';
     interval = null;
-    h2.innerHTML = "Time is up...";
-    setTimeout(() => {
-        h22.innerHTML = "Reloading page to try again";
-    } , 2000);
     input.setAttribute("disabled" , "");
+    btn2.removeAttribute("disabled");
 
 }
 
 Btn.addEventListener('click' , () => {
 
      checkAnswer();
-     reset();
 });
 
 btn2.addEventListener('click' , () => {
@@ -136,3 +145,6 @@ input.addEventListener('input' , () => {
         Btn.style.backgroundColor = "red";
     }
 })
+
+
+btn3.addEventListener('click' , reset);
