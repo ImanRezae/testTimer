@@ -80,7 +80,7 @@ function start() {
         h2.innerHTML = "Time is up...";
         h1.innerHTML = `Answer is ${result}`;
         setTimeout(() => {
-        h22.innerHTML = "Reloading page to try again";
+        h22.innerHTML = "click rest to try again";
     } , 2000);
         
     }
@@ -122,16 +122,25 @@ function reset() {
 
 }
 
+ // definition EventListeners
 Btn.addEventListener('click' , () => {
 
      checkAnswer();
 });
+input.addEventListener('keydown' , (e) => {
+
+    if (e.key == "Enter") {
+        
+        Btn.click();
+    }
+})
 
 btn2.addEventListener('click' , () => {
 
     interval = setInterval(start , 10);
     randomOprator();
     btn2.setAttribute("disabled" , "");
+    input.removeAttribute("disabled");
     
 })
 
